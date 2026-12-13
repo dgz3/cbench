@@ -1,44 +1,35 @@
 #include <unistd.h>
-#define SBT_IMPLEMENTATION
-#include "sbt.h"
+#define CBENCH_IMPLEMENTATION
+#include "cbench.h"
 
 void test01(void)
 {
-    printf("test01\n");
-
-    start_sbt();
-    end_sbt();
+    cbench_time *start = start_cbench();
+    sleep(3);
+    end_cbench(start);
 
     printf("\n");
 }
 
 void test02(void)
 {
-    printf("test02\n");
+    unsigned long z=0;
+    printf("count 1_000_000\n");
+    cbench_time *start = start_cbench();
+    for (unsigned long i=0; i < 1'000'000UL; ++i) z=i;
+    end_cbench(start);
 
-    start_sbt_v(NULL,NULL);
-    end_sbt_v(NULL);
-
-    printf("\n");
-}
-
-void test03(void)
-{
-    printf("test03\n");
-
-    start_sbt_v("sbt_id","blank read() x2");
-    read(STDIN_FILENO, NULL, 0);
-    read(STDIN_FILENO, NULL, 0);
-    end_sbt_v("sbt_id");
-
-    printf("\n");
+    z=0;
+    printf("count 1_000_000_000\n");
+    start = start_cbench();
+    for (unsigned long i=0; i < 1'000'000'000UL; ++i) z=i;
+    end_cbench(start);
 }
 
 int main(void)
 {
     test01();
     test02();
-    test03();
 
     return(0);
 }
